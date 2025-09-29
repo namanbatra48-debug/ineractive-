@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Partner 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #ffe6f2;
+    }
+    #box {
+      background: white;
+      display: inline-block;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      max-width: 400px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6699;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #ff3366;
+    }
+    #noBtn {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2 id="question">Hii 💕</h2>
+    <div id="buttons">
+      <button onclick="step1()">Hii</button>
+    </div>
+  </div>
+
+  <script>
+    function step1() {
+      document.getElementById("question").innerText = "Will you be my partner? 💖";
+      document.getElementById("buttons").innerHTML = `
+        <button onclick="stepYes()">Yes</button>
+        <button onclick="stepNo()">No</button>
+      `;
+    }
+
+    function stepYes() {
+      document.getElementById("question").innerText = "Thank you cutie! 🥰";
+      document.getElementById("buttons").innerHTML = "";
+    }
+
+    function stepNo() {
+      document.getElementById("question").innerText = "Why 😢 pls be my partner";
+      document.getElementById("buttons").innerHTML = `
+        <button onclick="stepOkok()">Okok</button>
+        <button onclick="stepStick()">I am stick on my option</button>
+      `;
+    }
+
+    function stepOkok() {
+      stepYes();
+    }
+
+    function stepStick() {
+      document.getElementById("question").innerText = "Please cutie I am requesting 🥺";
+      document.getElementById("buttons").innerHTML = `
+        <button onclick="stepYes()">Ok</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+      `;
+    }
+
+    function moveNo() {
+      let noBtn = document.getElementById("noBtn");
+      noBtn.style.position = "absolute";
+      noBtn.style.top = Math.random() * window.innerHeight * 0.6 + "px";
+      noBtn.style.left = Math.random() * window.innerWidth * 0.6 + "px";
+    }
+  </script>
+</body>
+</html>
